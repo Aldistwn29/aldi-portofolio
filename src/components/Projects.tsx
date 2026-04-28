@@ -46,7 +46,7 @@ const projects: Project[] = [
       en: 'Integrated academic system with multi-role access to support campus operations. Implements role-based access control, REST API integration, and payment gateway (Midtrans) for academic transactions.'
     },
     category: 'Education',
-    image: '/public/siakad.png',
+    image: '/siakad.png',
     techStack: ['PHP', 'Laravel', 'React', 'Inertia.js', 'MySQL', 'Midtrans'],
     github: 'https://github.com/Aldistwn29/Siakad',
     live: '#',

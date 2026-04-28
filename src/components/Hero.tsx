@@ -103,7 +103,7 @@ export default function Hero({ darkMode }: HeroProps) {
                 transition={{ duration: 0.3 }}
               >
                 <img
-                  src="/public/aldi-image.jpg"
+                  src="/aldi-image.jpg"
                   alt="Developer workspace with code on screen"
                   className="w-full h-full object-cover"
                 />
