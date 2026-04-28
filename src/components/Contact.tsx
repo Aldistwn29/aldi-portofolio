@@ -33,7 +33,7 @@ export default function Contact({ darkMode }: ContactProps) {
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    const phoneNumber = '6281234567890'
+    const phoneNumber = '6281315512075'
     const encodedMessage = encodeURIComponent(
       `Hello, my name is ${name}. ${message}`
     )
@@ -49,29 +49,28 @@ export default function Contact({ darkMode }: ContactProps) {
     {
       icon: <Mail size={22} />,
       label: 'Email',
-      href: 'mailto:aldi@example.com',
-      text: 'aldi@example.com',
+      href: 'mailto:aldi60051@gmail.com',
+      text: 'aldi60051@gmail.com',
     },
     {
       icon: <Briefcase size={22} />,
       label: 'LinkedIn',
-      href: 'https://linkedin.com/in/aldisetiawan',
-      text: 'linkedin.com/in/aldisetiawan',
+      href: 'https://www.linkedin.com/in/aldi-setiawan29',
+      text: 'linkedin.com/in/aldi-setiawan29',
     },
     {
       icon: <Code2 size={22} />,
       label: 'GitHub',
-      href: 'https://github.com/aldisetiawan',
-      text: 'github.com/aldisetiawan',
+      href: 'https://github.com/Aldistwn29',
+      text: 'github.com/Aldistwn29',
     },
   ]
 
   return (
     <section
       id="contact"
-      className={`py-28 transition-colors duration-300 ${
-        darkMode ? 'bg-surface' : 'bg-light-surface'
-      }`}
+      className={`py-28 transition-colors duration-300 ${darkMode ? 'bg-surface' : 'bg-light-surface'
+        }`}
     >
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
@@ -85,16 +84,14 @@ export default function Contact({ darkMode }: ContactProps) {
             Contact
           </p>
           <h2
-            className={`text-3xl md:text-4xl font-bold mb-4 ${
-              darkMode ? 'text-text-primary' : 'text-light-text-primary'
-            }`}
+            className={`text-3xl md:text-4xl font-bold mb-4 ${darkMode ? 'text-text-primary' : 'text-light-text-primary'
+              }`}
           >
             Get In <span className="text-primary">Touch</span>
           </h2>
           <p
-            className={`text-base max-w-2xl mx-auto ${
-              darkMode ? 'text-neutral' : 'text-light-text-secondary'
-            }`}
+            className={`text-base max-w-2xl mx-auto ${darkMode ? 'text-neutral' : 'text-light-text-secondary'
+              }`}
           >
             I&apos;m always open to discussing new projects, creative ideas, or
             opportunities to be part of your vision.
@@ -116,11 +113,10 @@ export default function Contact({ darkMode }: ContactProps) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group flex items-center gap-5 p-5 rounded-xl border transition-colors duration-200 ${
-                    darkMode
-                      ? 'bg-background border-border hover:border-primary'
-                      : 'bg-light-background border-light-border hover:border-primary'
-                  }`}
+                  className={`group flex items-center gap-5 p-5 rounded-xl border transition-colors duration-200 ${darkMode
+                    ? 'bg-background border-border hover:border-primary'
+                    : 'bg-light-background border-light-border hover:border-primary'
+                    }`}
                   variants={itemVariants}
                   whileHover={{
                     scale: 1.02,
@@ -137,28 +133,25 @@ export default function Contact({ darkMode }: ContactProps) {
                   </motion.span>
                   <div className="flex-1">
                     <p
-                      className={`text-xs font-semibold uppercase tracking-wide mb-1 ${
-                        darkMode
-                          ? 'text-text-secondary'
-                          : 'text-light-text-secondary'
-                      }`}
+                      className={`text-xs font-semibold uppercase tracking-wide mb-1 ${darkMode
+                        ? 'text-text-secondary'
+                        : 'text-light-text-secondary'
+                        }`}
                     >
                       {link.label}
                     </p>
                     <p
-                      className={`text-sm font-medium ${
-                        darkMode
-                          ? 'text-text-primary'
-                          : 'text-light-text-primary'
-                      }`}
+                      className={`text-sm font-medium ${darkMode
+                        ? 'text-text-primary'
+                        : 'text-light-text-primary'
+                        }`}
                     >
                       {link.text}
                     </p>
                   </div>
                   <motion.div
-                    className={`${
-                      darkMode ? 'text-neutral' : 'text-light-text-secondary'
-                    }`}
+                    className={`${darkMode ? 'text-neutral' : 'text-light-text-secondary'
+                      }`}
                     whileHover={{ x: 4 }}
                     transition={{ duration: 0.2 }}
                   >
@@ -177,11 +170,10 @@ export default function Contact({ darkMode }: ContactProps) {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <motion.div
-              className={`p-8 rounded-xl border ${
-                darkMode
-                  ? 'bg-background border-border'
-                  : 'bg-light-background border-light-border'
-              }`}
+              className={`p-8 rounded-xl border ${darkMode
+                ? 'bg-background border-border'
+                : 'bg-light-background border-light-border'
+                }`}
               whileHover={{
                 boxShadow: darkMode
                   ? '0 8px 30px rgba(0, 0, 0, 0.3)'
@@ -189,9 +181,8 @@ export default function Contact({ darkMode }: ContactProps) {
               }}
             >
               <h3
-                className={`text-lg font-semibold mb-6 ${
-                  darkMode ? 'text-text-primary' : 'text-light-text-primary'
-                }`}
+                className={`text-lg font-semibold mb-6 ${darkMode ? 'text-text-primary' : 'text-light-text-primary'
+                  }`}
               >
                 Send me a message
               </h3>
@@ -204,9 +195,8 @@ export default function Contact({ darkMode }: ContactProps) {
                 >
                   <label
                     htmlFor="name"
-                    className={`block text-sm font-medium mb-2 ${
-                      darkMode ? 'text-text-primary' : 'text-light-text-primary'
-                    }`}
+                    className={`block text-sm font-medium mb-2 ${darkMode ? 'text-text-primary' : 'text-light-text-primary'
+                      }`}
                   >
                     Name
                   </label>
@@ -216,11 +206,10 @@ export default function Contact({ darkMode }: ContactProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
-                    className={`w-full px-4 py-3.5 rounded-lg border text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ${
-                      darkMode
-                        ? 'bg-surface border-border text-text-primary placeholder:text-neutral'
-                        : 'bg-light-surface border-light-border text-light-text-primary placeholder:text-light-text-secondary'
-                    }`}
+                    className={`w-full px-4 py-3.5 rounded-lg border text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ${darkMode
+                      ? 'bg-surface border-border text-text-primary placeholder:text-neutral'
+                      : 'bg-light-surface border-light-border text-light-text-primary placeholder:text-light-text-secondary'
+                      }`}
                     placeholder="Your name"
                   />
                 </motion.div>
@@ -233,9 +222,8 @@ export default function Contact({ darkMode }: ContactProps) {
                 >
                   <label
                     htmlFor="message"
-                    className={`block text-sm font-medium mb-2 ${
-                      darkMode ? 'text-text-primary' : 'text-light-text-primary'
-                    }`}
+                    className={`block text-sm font-medium mb-2 ${darkMode ? 'text-text-primary' : 'text-light-text-primary'
+                      }`}
                   >
                     Message
                   </label>
@@ -245,11 +233,10 @@ export default function Contact({ darkMode }: ContactProps) {
                     onChange={(e) => setMessage(e.target.value)}
                     required
                     rows={5}
-                    className={`w-full px-4 py-3.5 rounded-lg border text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary resize-none ${
-                      darkMode
-                        ? 'bg-surface border-border text-text-primary placeholder:text-neutral'
-                        : 'bg-light-surface border-light-border text-light-text-primary placeholder:text-light-text-secondary'
-                    }`}
+                    className={`w-full px-4 py-3.5 rounded-lg border text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary resize-none ${darkMode
+                      ? 'bg-surface border-border text-text-primary placeholder:text-neutral'
+                      : 'bg-light-surface border-light-border text-light-text-primary placeholder:text-light-text-secondary'
+                      }`}
                     placeholder="Your message"
                   />
                 </motion.div>

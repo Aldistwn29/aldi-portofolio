@@ -9,9 +9,8 @@ export default function Hero({ darkMode }: HeroProps) {
   return (
     <section
       id="home"
-      className={`min-h-screen flex items-center pt-16 transition-colors duration-300 ${
-        darkMode ? 'bg-background' : 'bg-light-background'
-      }`}
+      className={`min-h-screen flex items-center pt-16 transition-colors duration-300 ${darkMode ? 'bg-background' : 'bg-light-background'
+        }`}
     >
       <div className="max-w-6xl mx-auto px-6 py-24 w-full">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -34,9 +33,8 @@ export default function Hero({ darkMode }: HeroProps) {
               </p>
             </motion.div>
             <motion.h1
-              className={`text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight text-balance ${
-                darkMode ? 'text-text-primary' : 'text-light-text-primary'
-              }`}
+              className={`text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight text-balance ${darkMode ? 'text-text-primary' : 'text-light-text-primary'
+                }`}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
@@ -45,9 +43,8 @@ export default function Hero({ darkMode }: HeroProps) {
               <span className="text-primary">Aldi Setiawan</span>
             </motion.h1>
             <motion.p
-              className={`text-lg md:text-xl leading-relaxed mb-10 max-w-lg ${
-                darkMode ? 'text-neutral' : 'text-light-text-secondary'
-              }`}
+              className={`text-lg md:text-xl leading-relaxed mb-10 max-w-lg ${darkMode ? 'text-neutral' : 'text-light-text-secondary'
+                }`}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -98,16 +95,15 @@ export default function Hero({ darkMode }: HeroProps) {
                 transition={{ duration: 0.8, delay: 0.4 }}
               />
               <motion.div
-                className={`relative w-72 h-72 md:w-96 md:h-96 rounded-xl overflow-hidden ${
-                  darkMode
+                className={`relative w-72 h-72 md:w-96 md:h-96 rounded-xl overflow-hidden ${darkMode
                     ? 'bg-surface ring-1 ring-border'
                     : 'bg-light-surface ring-1 ring-light-border'
-                }`}
+                  }`}
                 whileHover={{ boxShadow: '0 0 30px rgba(145, 70, 255, 0.3)' }}
                 transition={{ duration: 0.3 }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=500&h=500&fit=crop&q=80"
+                  src="/public/aldi-image.jpg"
                   alt="Developer workspace with code on screen"
                   className="w-full h-full object-cover"
                 />
@@ -134,11 +130,10 @@ export default function Hero({ darkMode }: HeroProps) {
         >
           <motion.a
             href="#about"
-            className={`flex flex-col items-center gap-2 transition-colors duration-200 ${
-              darkMode
+            className={`flex flex-col items-center gap-2 transition-colors duration-200 ${darkMode
                 ? 'text-neutral hover:text-primary'
                 : 'text-light-text-secondary hover:text-primary'
-            }`}
+              }`}
             whileHover={{ y: 3 }}
           >
             <span className="text-xs uppercase tracking-widest">
