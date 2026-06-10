@@ -36,7 +36,7 @@ const projects: Project[] = [
     image: '/Edusmart.png',
     techStack: ['PHP', 'Laravel', 'React', 'Inertia.js', 'MySQL'],
     github: 'https://github.com/Aldistwn29/Edusmart',
-    live: '#',
+    live: 'https://edu-smart.my.id',
     featured: true,
   },
   {
@@ -75,7 +75,7 @@ const projects: Project[] = [
     image: '/SIPADES.png',
     techStack: ['PHP', 'Laravel', 'Filament', 'MySQL', 'Tailwind CSS'],
     github: 'https://github.com/Aldistwn29/SIPADES-Nagrak-Utara',
-    live: '#',
+    live: 'https://nagrak-utara.my.id',
     featured: true,
   },
   {
