@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import About from './components/About'
 import Contact from './components/Contact'
@@ -7,38 +8,28 @@ import Navbar from './components/Navbar'
 import Projects from './components/Projects'
 
 export default function App() {
-  // Rule 5.12: lazy state initialization — read localStorage once, not on every render
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    const stored = localStorage.getItem('darkMode')
-    return stored !== null ? stored === 'true' : true
-  })
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('darkMode') === 'true')
 
   useEffect(() => {
     localStorage.setItem('darkMode', String(darkMode))
-    if (darkMode) {
-      document.documentElement.classList.remove('light')
-      document.documentElement.classList.add('dark')
-      document.body.classList.remove('light')
-    } else {
-      document.documentElement.classList.remove('dark')
-      document.documentElement.classList.add('light')
-      document.body.classList.add('light')
-    }
+    document.documentElement.classList.toggle('dark', darkMode)
+    document.documentElement.style.colorScheme = darkMode ? 'dark' : 'light'
   }, [darkMode])
 
-  // Rule 5.8: named event handler instead of inline arrow
-  const toggleDarkMode = () => setDarkMode((prev) => !prev)
+  const toggleDarkMode = () => setDarkMode((current) => !current)
 
   return (
-    <div className={darkMode ? 'bg-background' : 'bg-light-background'}>
-      <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-      <main>
-        <Hero darkMode={darkMode} />
-        <About darkMode={darkMode} />
-        <Projects darkMode={darkMode} />
-        <Contact darkMode={darkMode} />
-      </main>
-      <Footer darkMode={darkMode} />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen overflow-clip bg-background text-foreground">
+        <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+        <main>
+          <Hero />
+          <Projects />
+          <About />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   )
 }

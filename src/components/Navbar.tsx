@@ -1,271 +1,177 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, Moon, Sun, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 interface NavbarProps {
   darkMode: boolean
   toggleDarkMode: () => void
 }
 
+interface ThemeButtonProps extends NavbarProps {
+  compact?: boolean
+}
+
 const navLinks = [
-  { href: '#home', label: 'Home' },
+  { href: '#work', label: 'Work' },
+  { href: '#experience', label: 'Experience' },
   { href: '#about', label: 'About' },
-  { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
 ]
 
-const NAVBAR_HEIGHT = 64
+function ThemeButton({ darkMode, toggleDarkMode, compact = false }: ThemeButtonProps) {
+  return (
+    <button
+      type="button"
+      onClick={toggleDarkMode}
+      className={`focus-ring inline-flex items-center justify-center border border-border bg-background transition-colors hover:bg-secondary ${
+        compact ? 'size-10 rounded-lg' : 'size-11 rounded-xl'
+      }`}
+      aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+    >
+      {darkMode ? <Sun aria-hidden="true" size={18} /> : <Moon aria-hidden="true" size={18} />}
+    </button>
+  )
+}
 
 export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeLink, setActiveLink] = useState('#home')
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  // Rule 4.2: passive scroll listener
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20)
+    const handleScroll = () => setIsScrolled(window.scrollY > 24)
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Track active section via IntersectionObserver
   useEffect(() => {
-    // wait for DOM to be fully rendered
-    const timer = setTimeout(() => {
-      const sections = navLinks
-        .map(({ href }) => document.querySelector(href))
-        .filter(Boolean) as Element[]
+    const sections = ['home', 'work', 'experience', 'about', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => Boolean(section))
 
-      if (sections.length === 0) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          // pick the entry that is intersecting and closest to top
-          const visible = entries
-            .filter((e) => e.isIntersecting)
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (visible[0]) setActiveLink(`#${visible[0].target.id}`)
+      },
+      { rootMargin: '-20% 0px -65% 0px' },
+    )
 
-          if (visible.length > 0) {
-            setActiveLink(`#${visible[0].target.id}`)
-          }
-        },
-        { rootMargin: `-${NAVBAR_HEIGHT}px 0px -40% 0px`, threshold: 0 }
-      )
-
-      sections.forEach((s) => observer.observe(s))
-      return () => observer.disconnect()
-    }, 100)
-
-    return () => clearTimeout(timer)
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
   }, [])
 
-  const scrollToSection = (href: string) => {
-    setActiveLink(href)
-    const target = document.querySelector(href)
-    if (target) {
-      const offsetY =
-        target.getBoundingClientRect().top + window.scrollY - NAVBAR_HEIGHT
-      window.scrollTo({ top: offsetY, behavior: 'smooth' })
-      window.history.replaceState(null, '', href)
-    } else {
-      // fallback: let browser handle it
-      window.location.hash = href
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false)
     }
-  }
 
-  // Rule 5.8: named event handlers
-  const handleDesktopNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    e.preventDefault()
-    scrollToSection(href)
-  }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
 
-  const handleMobileNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    e.preventDefault()
-    scrollToSection(href)
-    // close menu after scroll starts
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
-    closeTimerRef.current = setTimeout(() => setIsOpen(false), 160)
-  }
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen])
 
-  const handleMenuToggle = () => setIsOpen((prev) => !prev)
+  const closeMenu = () => setIsOpen(false)
 
   return (
-    <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-300 ${
-        isScrolled
-          ? darkMode
-            ? 'bg-surface/95 backdrop-blur-md shadow-lg'
-            : 'bg-light-surface/95 backdrop-blur-md shadow-lg'
-          : 'bg-transparent'
+    <motion.header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        isScrolled || isOpen
+          ? 'border-border bg-background/90 backdrop-blur-xl'
+          : 'border-transparent bg-transparent'
       }`}
-      initial={{ y: -100 }}
+      initial={{ y: -80 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="max-w-6xl mx-auto px-6 h-full flex items-center justify-between">
-        {/* Logo */}
-        <motion.a
+      <nav className="section-shell flex h-20 items-center justify-between" aria-label="Main navigation">
+        <a
           href="#home"
-          onClick={(e) => handleDesktopNavClick(e, '#home')}
-          className={`font-bold text-2xl tracking-tight transition-colors duration-200 ${
-            darkMode
-              ? 'text-text-primary hover:text-primary'
-              : 'text-light-text-primary hover:text-primary'
-          }`}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          onClick={closeMenu}
+          className="focus-ring inline-flex items-center gap-2 rounded-md text-lg font-bold tracking-[-0.04em]"
+          aria-label="Aldi Setiawan, back to home"
         >
-          AS<span className="text-accent">.</span>
-        </motion.a>
+          AS
+          <span className="inline-block size-2.5 rounded-full bg-primary" aria-hidden="true" />
+        </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-10">
-          {navLinks.map((link, index) => (
-            <motion.a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleDesktopNavClick(e, link.href)}
-              className={`relative text-sm font-medium transition-colors duration-200
-                after:absolute after:bottom-[-4px] after:left-0 after:h-0.5
-                after:bg-primary after:transition-all after:duration-300
-                hover:after:w-full
-                ${activeLink === link.href ? 'text-primary after:w-full' : 'after:w-0'}
-                ${
-                  darkMode
-                    ? activeLink === link.href
-                      ? ''
-                      : 'text-text-secondary hover:text-text-primary'
-                    : activeLink === link.href
-                    ? ''
-                    : 'text-light-text-secondary hover:text-light-text-primary'
+        <div className="hidden items-center gap-8 lg:flex">
+          <div className="flex items-center gap-7">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={activeLink === link.href ? 'location' : undefined}
+                className={`focus-ring rounded-sm text-sm font-medium transition-colors ${
+                  activeLink === link.href
+                    ? 'text-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-              whileHover={{ y: -2 }}
-            >
-              {link.label}
-            </motion.a>
-          ))}
-
-          <motion.button
-            onClick={toggleDarkMode}
-            className={`p-2.5 rounded-lg transition-colors duration-200 ${
-              darkMode
-                ? 'text-text-secondary hover:text-primary hover:bg-surface-hover'
-                : 'text-light-text-secondary hover:text-primary hover:bg-light-surface-hover'
-            }`}
-            aria-label="Toggle dark mode"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, delay: 0.4 }}
-            whileHover={{ scale: 1.1, rotate: 180 }}
-            whileTap={{ scale: 0.9 }}
-          >
-            {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-          </motion.button>
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+          <span className="h-6 w-px bg-border" aria-hidden="true" />
+          <ThemeButton darkMode={darkMode} toggleDarkMode={toggleDarkMode} compact />
         </div>
 
-        {/* Mobile Controls */}
-        <div className="flex lg:hidden items-center gap-2">
-          <motion.button
-            onClick={toggleDarkMode}
-            className={`p-2 rounded-lg transition-colors duration-200 ${
-              darkMode
-                ? 'text-text-secondary hover:text-primary'
-                : 'text-light-text-secondary hover:text-primary'
-            }`}
-            aria-label="Toggle dark mode"
-            whileHover={{ scale: 1.1, rotate: 180 }}
-            whileTap={{ scale: 0.9 }}
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeButton darkMode={darkMode} toggleDarkMode={toggleDarkMode} compact />
+          <button
+            type="button"
+            onClick={() => setIsOpen((current) => !current)}
+            className="focus-ring inline-flex size-10 items-center justify-center rounded-lg border border-border bg-background"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
           >
-            {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-          </motion.button>
-
-          <motion.button
-            onClick={handleMenuToggle}
-            className={`p-2 rounded-lg transition-colors duration-200 ${
-              darkMode
-                ? 'text-text-secondary hover:text-primary'
-                : 'text-light-text-secondary hover:text-primary'
-            }`}
-            aria-label="Toggle menu"
-            whileTap={{ scale: 0.9 }}
-          >
-            <AnimatePresence mode="wait">
-              {isOpen ? (
-                <motion.div
-                  key="close"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <X size={24} />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="menu"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Menu size={24} />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.button>
+            {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
+          </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
-        {isOpen && (
+        {isOpen ? (
           <motion.div
-            className={`lg:hidden absolute top-16 left-0 right-0 ${
-              darkMode
-                ? 'bg-surface/95 backdrop-blur-md'
-                : 'bg-light-surface/95 backdrop-blur-md'
-            }`}
+            id="mobile-navigation"
+            className="border-t border-border bg-background lg:hidden"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            transition={{ duration: 0.22 }}
           >
-            <div className="flex flex-col py-4">
+            <div className="section-shell flex min-h-[calc(100svh-5rem)] flex-col py-8">
               {navLinks.map((link, index) => (
                 <motion.a
                   key={link.href}
                   href={link.href}
-                  onClick={(e) => handleMobileNavClick(e, link.href)}
-                  className={`px-6 py-3 text-sm font-medium rounded-2xl mx-4 my-1 text-center
-                    transition-colors duration-200 border
-                    ${
-                      activeLink === link.href
-                        ? 'border-primary bg-primary/10 text-primary'
-                        : darkMode
-                        ? 'border-border bg-surface/80 text-text-secondary hover:border-primary hover:bg-primary/10 hover:text-primary'
-                        : 'border-light-border bg-light-surface/80 text-light-text-secondary hover:border-primary hover:bg-primary/10 hover:text-primary'
-                    }`}
-                  initial={{ opacity: 0, x: -20 }}
+                  onClick={closeMenu}
+                  aria-current={activeLink === link.href ? 'location' : undefined}
+                  className="focus-ring flex items-center justify-between border-b border-border py-5 text-3xl font-semibold tracking-[-0.04em]"
+                  initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: index * 0.1 }}
+                  transition={{ delay: index * 0.04 }}
                 >
                   {link.label}
+                  <span className="text-sm font-normal text-muted-foreground">0{index + 1}</span>
                 </motion.a>
               ))}
             </div>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
-    </motion.nav>
+    </motion.header>
   )
 }
